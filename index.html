@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="icon" type="image/avif" href="favicon.avif" />
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="node_modules/shaka-player/dist/controls.css">
+    <title>live.escfent.com</title>
+</head>
+<body>
+    <header>
+        <img src="favicon.avif">
+        <h1>live.escfent.com</h1>
+    </header>
+    <main>
+        {{#each events}}
+            <div class="event" style="--background-image: url('{{this.image}}');">
+                <div class="event-info">
+                    <h1>{{{fixtitle this.title}}}</h1>
+                    {{#if this.subtitle}} <h2>{{this.subtitle}}</h2> {{/if}}
+                </div>
+                <div class="event-watch">
+                    <div class="event-time">
+                        <div class="live-badge">LIVE</div>
+                        <h2 data-start="{{this.start}}" data-end="{{this.end}}">{{{preliminary this.start this.end}}}</h2>
+                    </div>
+                    <div class="event-streams">
+                        {{#if this.streams.youtube}} <a class="stream youtube" href="https://www.youtube.com/watch?v={{this.streams.youtube}}"><img src="assets/icons/youtube.svg">YouTube</a> {{/if}}
+                        {{#if this.streams.twitch}} <a class="stream twitch" href="https://twitch.tv/{{this.streams.twitch}}"><img src="assets/icons/twitch.svg">Twitch</a> {{/if}}
+                        {{#each this.streams.website}} <a class="stream website" data-urls="{{join this.urls}}" data-show="{{../title}}" disabled title="This stream will automatically become available once the show starts. Stay tuned!"><img src="assets/icons/play.svg">{{this.name}}</a> {{/each}}
+                    </div>
+                </div>
+            </div>
+        {{else}}
+            <span>
+                There are currently no scheduled events.<br>
+                Check back later or follow <a href="https://x.com/ESCFent">@ESCFent</a> on Twitter to receive future stream updates.
+            </span>
+        {{/each}}
+    </main>
+    <footer>
+        website by <a href="https://escfent.com" target="_blank"><img src="assets/logo.svg" alt="esc fent"></a>
+        <span>•</span>
+        <a href="https://github.com/ESCFent/live.escfent.com" target="_blank">source code</a>
+    </footer>
+    <div id="player" data-shaka-player-container>
+        <video data-shaka-player autoplay></video>
+    </div>
+    <script type="module" src="assets/script.js"></script>
+</body>
+</html>

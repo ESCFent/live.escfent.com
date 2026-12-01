@@ -1,0 +1,57 @@
+name: Build & deploy
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "vite.config.mjs"
+      - "assets/"
+      - "public/"
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+    
+    - name: Install Node, pnpm & dependencies
+      uses: pnpm/setup@v3
+      with:
+        version: ^12.0.0
+        runtime: node
+
+    - name: Build project
+      env:
+        CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
+      run: pnpm run build
+
+    - name: Upload production-ready build files
+      id: deployment
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: ./dist
+
+  deploy:
+    name: Deploy
+    needs: build
+
+    permissions:
+      pages: write
+      id-token: write
+      
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Download & deploy artifact
+        id: deployment
+        uses: actions/deploy-pages@v5
