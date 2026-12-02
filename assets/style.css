@@ -122,6 +122,11 @@ main > :last-child:nth-child(odd) {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
 }
 .event-time h2 {
     display: flex;

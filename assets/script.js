@@ -24,6 +24,21 @@ for (const event of document.querySelectorAll(".event")) {
 document.addEventListener("shaka-ui-loaded", async () => {
 	const video = document.querySelector("video");
 	const player = video.ui.getControls().getPlayer();
+
+	let apiRetryTimeout;
+	player.getNetworkingEngine().registerRequestFilter((type, request) => {
+		if (type === 1 && request.uris[0] === "https://slates.escfent.com/error.ts") {
+			clearInterval(apiRetryTimeout);
+			apiRetryTimeout = setTimeout(async () => {
+				if (document.body.classList.contains("playing")) {
+					const shakaTitle = document.querySelector(".shaka-content-title").innerHTML;
+					await player.load(player.getAssetUri());
+					document.querySelector(".shaka-content-title").innerHTML = shakaTitle;
+				};
+			}, 5500);
+		};
+	});
+
 	player.configure({
         streaming: {
             retryParameters: {
