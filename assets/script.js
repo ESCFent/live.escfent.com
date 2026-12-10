@@ -9,13 +9,14 @@ for (const event of document.querySelectorAll(".event")) {
 	const startTime = new Date(time.dataset.start);
 
 	const alreadyAvailable = startTime < new Date();
-	setTimeout(() => {
+	const millisecondsToShow = startTime.getTime() - Date.now();
+	if (millisecondsToShow < 2 ** 31) setTimeout(() => {
 		event.querySelectorAll(".stream.website").forEach(stream => {
 			if (alreadyAvailable) stream.style.transition = "none";
 			stream.removeAttribute("disabled");
 			stream.removeAttribute("title");
 		});
-	}, startTime.getTime() - Date.now());
+	}, millisecondsToShow);
 	const endTime = time.dataset.end ? new Date(time.dataset.end) : undefined;
 
 	time.innerHTML = `${dateFormat.format(startTime)} <span>•</span> <b>${timeFormat.format(startTime)}</b>${endTime ? ` - <b>${timeFormat.format(endTime)}</b>` : ""}`;
@@ -62,9 +63,11 @@ document.addEventListener("shaka-ui-loaded", async () => {
 	document.querySelectorAll(".stream.website").forEach(stream => {
 		const streams = stream.dataset.urls.split(" | ");
 		const show = stream.dataset.show;
+		const poster = stream.dataset.poster;
 
 		stream.addEventListener("click", async () => {
 			if (stream.getAttribute("disabled") === null) {
+				if (poster) video.poster = poster;
 				video.muted = true;
 				setTimeout(() => video.muted = false, 500);
 
@@ -83,5 +86,6 @@ document.addEventListener("shaka-ui-loaded", async () => {
 
 		stream.removeAttribute("data-urls");
 		stream.removeAttribute("data-show");
+		stream.removeAttribute("data-poster");
 	});
 });

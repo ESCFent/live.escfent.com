@@ -16,6 +16,7 @@
 }
 *, ::before, ::after {
     box-sizing: border-box;
+    scrollbar-width: none;
 }
 html, body {
     width: 100%;
@@ -27,7 +28,10 @@ html, body {
     text-align: center;
     cursor: default;
     user-select: none;
-    overflow: hidden;
+	overflow-x: hidden;
+}
+html:has(body.playing), body.playing {
+	overflow-y: hidden;
 }
 body {
     display: flex;
@@ -60,6 +64,9 @@ main {
     flex: 1;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
+}
+main > span {
+    place-content: center;
 }
 main > :last-child:nth-child(odd) {
     grid-column: 1 / -1;

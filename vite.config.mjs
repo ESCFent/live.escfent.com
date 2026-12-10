@@ -30,6 +30,7 @@ for (const rawEvent of Object.values(rawEvents).filter(entry => entry.type === "
 
 	event = {
 		...event,
+		...fetchRawInfo("poster"),
 		streams: {
 			...fetchRawInfo("youtube"),
 			...fetchRawInfo("twitch"),
