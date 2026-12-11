@@ -52,8 +52,21 @@ for (const rawEvent of Object.values(rawEvents).filter(entry => entry.type === "
 	events.push(event);
 };
 
+const addCloudflareAnalytics = () => {
+	return {
+		enforce: "pre",
+		transformIndexHtml: {
+			order: "pre",
+			handler(html) {
+				return html.replace("</body>", `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${process.env.CLOUDFLARE_ANALYTICS}"}'></script></body>`);
+			}
+		}
+	};
+};
+
+
 export default {
-    plugins: [handlebars({
+    plugins: [(process.env.CLOUDFLARE_ANALYTICS ? addCloudflareAnalytics() : null), handlebars({
         context: { events },
         helpers: {
         	join: array => array.join(" | "),

@@ -89,3 +89,6 @@ document.addEventListener("shaka-ui-loaded", async () => {
 		stream.removeAttribute("data-poster");
 	});
 });
+
+// professional email obfuscating going on here
+document.querySelector("[href^=mailto]").href = document.querySelector("[href^=mailto]").href.replace("dumbassbot@escfent.com", atob(atob("WkcxallVQmxjMk5tWlc1MExtTnZiUT09")));
