@@ -10,8 +10,8 @@ let events = [];
 const rawEvents = await ical.async.fromURL(process.env.CALENDAR_URL);
 for (const rawEvent of Object.values(rawEvents).filter(entry => entry.type === "VEVENT" && entry.end > new Date() && !entry.summary.startsWith("* ")).toSorted((a, b) => a.start - b.start)) {
 	let event = {};
-	event.title = rawEvent.summary.split(" - ")[0];
-	event.subtitle = rawEvent.summary.split(" - ")[1];
+	event.title = rawEvent.summary.split(" - ")[0].trim();
+	event.subtitle = rawEvent.summary.split(" - ")[1].trim();
 	event.start = new Date(rawEvent.start).toISOString();
 	if (new Date(rawEvent.start).getTime() != new Date(rawEvent.end).getTime()) event.end = new Date(rawEvent.end).toISOString();
 
